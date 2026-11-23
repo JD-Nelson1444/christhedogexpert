@@ -1,0 +1,33 @@
+tools/
+*service-account*.json
+functions/node_modules/
+*.log
+
+# Raw show footage: too large for GitHub (100 MB per file) and GitHub Pages (1 GB per site)
+Assets/
+
+# Private: never publish
+Firebase PW.txt
+
+# Working notes, not part of the site: keep them in the Notes folder
+Notes/
+
+# Saved Claude Code conversations: private, never publish
+conversation-history/
+
+# Original photos and footage: kept on this PC, not published (the repo is public).
+# Only the folders the site uses go up: images/web, images/blog (blog photos),
+# images/seen-it (Seen It List photos) and videos/uploads (posted videos).
+/images/*
+!/images/web/
+!/images/blog/
+!/images/seen-it/
+/videos/*
+!/videos/uploads/
+
+# Editor and assistant settings for this PC
+.claude/
+.vscode/
+
+# FFmpeg program files (used locally to shrink videos), not part of the site
+ffmpeg-*/

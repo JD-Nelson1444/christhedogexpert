@@ -1,0 +1,93 @@
+rules_version = '2';
+
+// Security rules for The Dog Expert site. Deploy with: firebase deploy --only firestore:rules
+// The website can only add booking requests and blog sign-ups, and read the published content.
+// Everything else (editing content, reading requests and subscribers) is done in the Firebase
+// console, the local admin tool or the Cloud Functions, which these rules don't apply to.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isText(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // Booking requests from the home page form. Limits match js/booking-form.js.
+    match /bookingInquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+                         ['name', 'email', 'kennelClub', 'showName', 'showDate', 'location', 'additionalInfo', 'createdAt'])
+                    && isText(request.resource.data.name, 1, 100)
+                    && isText(request.resource.data.email, 3, 254)
+                    && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+                    && isText(request.resource.data.kennelClub, 1, 150)
+                    && isText(request.resource.data.showName, 1, 150)
+                    && request.resource.data.showDate is string
+                    && request.resource.data.showDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+                    && isText(request.resource.data.location, 1, 150)
+                    && isText(request.resource.data.additionalInfo, 0, 2000)
+                    && request.resource.data.createdAt == request.time;
+      allow read, update, delete: if false;
+    }
+
+    // Outgoing email, sent by the sendBookingEmail Cloud Function (functions/index.js).
+    // The site may only queue mail to Chris's business inbox, paired with a booking request
+    // written in the same batch, and may read that one document back to see delivery status.
+    match /mail/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['to', 'replyTo', 'message', 'inquiryId'])
+                    && request.resource.data.to == 'thedogexpert12@gmail.com'
+                    && request.resource.data.inquiryId == id
+                    && existsAfter(/databases/$(database)/documents/bookingInquiries/$(id))
+                    && request.resource.data.replyTo
+                         == getAfter(/databases/$(database)/documents/bookingInquiries/$(id)).data.email
+                    && request.resource.data.message.keys().hasOnly(['subject', 'text', 'html'])
+                    && isText(request.resource.data.message.subject, 1, 400)
+                    && isText(request.resource.data.message.text, 1, 5000)
+                    && isText(request.resource.data.message.html, 1, 20000);
+      allow get: if true;
+      allow list, update, delete: if false;
+    }
+
+    // Seen It List: public to read, edited only in the Firebase console or the seed script.
+    match /SeenItList/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Blog posts and videos: public to read, edited only with the local admin tool.
+    match /BlogPosts/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /Videos/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Blog subscribers, from the "Stay Updated" form (js/newsletter.js).
+    // A visitor may add an address. The startSubscription Cloud Function then gives the record
+    // a secret token and emails a confirmation link. Nobody can read the list from the website.
+    //
+    // Stay Updated hidden for now: while the form is off the site, this rule is switched off too,
+    // so nobody can add addresses. Remove the "//" from each line below to bring subscriptions back.
+    //
+    // match /subscribers/{id} {
+    //   allow create: if request.resource.data.keys().hasOnly(['email', 'createdAt'])
+    //                 && isText(request.resource.data.email, 3, 254)
+    //                 && request.resource.data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+    //                 && request.resource.data.createdAt == request.time;
+    //
+    //   // Confirming and unsubscribing (js/subscription.js). The link in the email carries the
+    //   // record's token, sent back as `proof`. Without it, nothing can be changed.
+    //   allow update: if resource.data.token is string
+    //                 && request.resource.data.proof == resource.data.token
+    //                 && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'proof'])
+    //                 && ((request.resource.data.status == 'confirmed'
+    //                       && resource.data.status in ['pending', 'confirmed'])
+    //                     || request.resource.data.status == 'unsubscribed');
+    //   allow read, delete: if false;
+    // }
+
+    // newsletterSends and newsletterMeta are used only by the admin tool and the Cloud Functions,
+    // so the website gets no access to them (anything not listed here is denied).
+  }
+}

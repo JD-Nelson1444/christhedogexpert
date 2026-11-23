@@ -1,0 +1,73 @@
+/* ===================================
+   Single blog post
+   Shared tokens, header, footer and buttons live in styles.css.
+   =================================== */
+
+.post {
+    --gutter: clamp(16px, 4vw, 48px);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
+}
+
+.post__back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: var(--show-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+}
+
+.post__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+}
+
+.post__header h1 {
+    font-size: clamp(2.1rem, 5vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.75rem;
+    text-wrap: balance;
+}
+
+.post__lead {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+}
+
+.post__body p {
+    font-size: 1.125rem;
+    line-height: 1.75;
+    max-width: 68ch;
+    margin-bottom: 1.35rem;
+}
+
+.post__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.post__gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.post__message {
+    font-size: 1.1rem;
+    color: var(--color-text-muted);
+}

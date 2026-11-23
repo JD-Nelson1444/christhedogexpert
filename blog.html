@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - The Dog Expert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="images/web/favicon.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">The Dog Expert - Chris Nelson</span>
+            </a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#testimonials">Testimonials</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="videos.html">Videos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <section class="blog-header">
+        <div class="container">
+            <h1>The Dog Expert Blog</h1>
+            <p>Insights, stories, and expertise from decades of dog show experience</p>
+            <div class="blog-filter">
+                <input type="text" id="blogSearch" placeholder="Search posts...">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="events">Events and News</option>
+                    <option value="breeds">Breed Insights</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Posts Section -->
+    <section class="blog-section">
+        <div class="container">
+            <div class="blog-grid" data-grid></div>
+            <p class="content-message" data-message role="status" hidden></p>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <!-- Stay Updated hidden for now: remove the "hidden" attribute below to show it again. See the README. -->
+    <section class="newsletter" aria-labelledby="newsletter-title" hidden>
+        <div class="container">
+            <h2 id="newsletter-title">Stay Updated</h2>
+            <p>Subscribe to get new blog posts delivered to your inbox</p>
+            <form class="newsletter-form" data-newsletter-form novalidate>
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <input type="email" id="newsletter-email" name="email" placeholder="Enter your email" required
+                       maxlength="254" autocomplete="email" aria-describedby="newsletter-status newsletter-note">
+                <!-- Hidden from people. Automated form-fillers complete it, which marks them as spam. -->
+                <div class="newsletter-form__trap" aria-hidden="true">
+                    <label for="newsletter-website">Leave this field empty</label>
+                    <input type="text" id="newsletter-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+                <p class="newsletter-form__status" id="newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>
+                <p class="newsletter-form__note" id="newsletter-note">We’ll email you a link to confirm. Unsubscribe at any time.</p>
+            </form>
+            <div class="newsletter-success" data-newsletter-success tabindex="-1" hidden>
+                <h3>Check your inbox</h3>
+                <p>We sent a confirmation link to <strong data-newsletter-email></strong>. Select it to finish subscribing. If you’re already subscribed, you won’t get another email.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid footer-grid--logo">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-text">The Dog Expert - Chris Nelson</span>
+                    </a>
+                    <p>Professional dog show announcer and breed expert. Bringing clarity and passion to every ring.</p>
+                </div>
+                <img class="footer-logo" src="images/web/logo.jpg" width="640" height="640" loading="lazy"
+                     alt="Chris Nelson, The Dog Expert logo">
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="videos.html">Videos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chris Nelson — The Dog Expert. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/blog.js"></script>
+    <!-- Stay Updated hidden for now: <script type="module" src="js/newsletter.js"></script> -->
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos - The Dog Expert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="images/web/favicon.jpg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">The Dog Expert - Chris Nelson</span>
+            </a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#testimonials">Testimonials</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="videos.html" class="active">Videos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Videos Header -->
+    <section class="videos-header">
+        <div class="container">
+            <h1>Dog Show Announcing Videos</h1>
+            <p>Watch highlights from my announcing at major dog shows across the country</p>
+            <div class="videos-filter">
+                <input type="text" id="videoSearch" placeholder="Search videos...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos Grid Section -->
+    <section class="videos-section">
+        <div class="container">
+            <div class="videos-grid" data-grid></div>
+            <p class="content-message" data-message role="status" hidden></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid footer-grid--logo">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-text">The Dog Expert - Chris Nelson</span>
+                    </a>
+                    <p>Professional dog show announcer and breed expert. Bringing clarity and passion to every ring.</p>
+                </div>
+                <img class="footer-logo" src="images/web/logo.jpg" width="640" height="640" loading="lazy"
+                     alt="Chris Nelson, The Dog Expert logo">
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="videos.html">Videos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chris Nelson — The Dog Expert. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Blog subscription | The Dog Expert</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <link rel="icon" href="images/web/favicon.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/subscription.css">
+</head>
+<body data-nav-page="blog.html">
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">The Dog Expert - Chris Nelson</span>
+            </a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#testimonials">Testimonials</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="videos.html">Videos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- The links in subscription emails open this page. js/subscription.js fills it in. -->
+    <main class="subscription">
+        <div class="subscription__card" data-subscription aria-live="polite">
+            <h1 data-subscription-title tabindex="-1">Blog subscription</h1>
+            <p data-subscription-text>One moment…</p>
+            <button type="button" class="btn btn-primary" data-subscription-action hidden>Unsubscribe</button>
+            <a class="subscription__link" href="blog.html">Go to the blog</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-text">The Dog Expert - Chris Nelson</span>
+                    </a>
+                    <p>Dog show announcer and breed expert. Bringing clarity and passion to every ring.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="videos.html">Videos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chris Nelson, The Dog Expert. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/subscription.js"></script>
+</body>
+</html>

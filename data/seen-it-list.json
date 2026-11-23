@@ -1,0 +1,14 @@
+[
+    {
+        "imageFilenames": ["boykin_spaniel.jpg"],
+        "breed": "Boykin Spaniel",
+        "description": "South Carolina's state dog: a medium-sized, liver-coated spaniel bred to flush and retrieve turkey and waterfowl, small enough to ride in a boat.",
+        "seenIt": "Yes"
+    },
+    {
+        "imageFilenames": ["GMSinamokst1.jpg", "April20920040.jpg", "tullibardine-holunder-b15-17my08.jpg"],
+        "breed": "Chinook",
+        "description": "New Hampshire's state dog: a rare, tawny sled dog developed in the early 1900s for strength, endurance and an easygoing temperament.",
+        "seenIt": "Yes"
+    }
+]

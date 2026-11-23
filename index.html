@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chris Nelson, The Dog Expert: dog show announcer with 20+ years and 175+ shows. Kennel clubs can request Chris to announce their next show.">
+    <title>The Dog Expert | Chris Nelson, Dog Show Announcer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&amp;family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="images/web/hero-portrait.jpg">
+    <link rel="icon" href="images/web/favicon.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">The Dog Expert - Chris Nelson</span>
+            </a>
+            <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#testimonials">Testimonials</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="videos.html">Videos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <header class="home-hero">
+            <div class="home-hero__inner">
+                <div class="home-hero__text">
+                    <p class="home-hero__role">Dog show announcer and breed expert</p>
+                    <h1>Every breed has a story. <span class="home-hero__subhead">Sit back and listen as Chris shares them all.</span></h1>
+                    <p class="home-hero__lede">Chris Nelson has announced more than 175 dog shows over 20 years. His ringside commentary draws on deep breed knowledge and history, so spectators understand what they’re watching and exhibitors hear their breed introduced properly.</p>
+                    <a href="#booking" class="btn btn-primary btn-hero">Request Chris for your show</a>
+                </div>
+                <figure class="home-hero__photo">
+                    <img src="images/web/hero-portrait.jpg" width="1062" height="1400"
+                         alt="Chris Nelson holding a microphone ringside at a dog show">
+                </figure>
+            </div>
+            <div class="home-hero__clubs">
+                <p>Recently announced for</p>
+                <ul>
+                    <li>Olympic Kennel Club</li>
+                    <li>Ann Arbor Kennel Club</li>
+                    <li>Mt. Bachelor Kennel Club</li>
+                    <li>Seattle Kennel Club</li>
+                    <li>Hoosier Kennel Club</li>
+                    <li>Rose City Classic</li>
+                    <li>Spokane Memorial Day Cluster</li>
+                    <li>United Kennel Club Premier</li>
+                    <li>Puyallup Valley Dog Fanciers Association</li>
+                    <li>Tacoma Kennel Club</li>
+                    <li>Mt. Rainier Working Dog Club Specialty</li>
+                </ul>
+            </div>
+        </header>
+
+        <section class="booking" id="booking" aria-labelledby="booking-title">
+            <div class="booking__inner">
+                <div class="booking__intro">
+                    <h2 id="booking-title">Book Chris for your show</h2>
+                    <p>Show chairs and kennel club officials: send your show details here and they go straight to Chris’s inbox.</p>
+                    <p class="booking__note">Fields marked <span class="req">*</span> are required.</p>
+                </div>
+
+                <div class="booking__panel">
+                    <form id="booking-form" class="booking-form" novalidate data-success-target="booking-success">
+                        <div class="field">
+                            <label for="bf-name">Name <span class="req" aria-hidden="true">*</span></label>
+                            <input id="bf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="bf-name-error">
+                            <p class="field__error" id="bf-name-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="bf-email">Email <span class="req" aria-hidden="true">*</span></label>
+                            <input id="bf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="bf-email-error">
+                            <p class="field__error" id="bf-email-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="bf-kennelClub">Kennel club <span class="req" aria-hidden="true">*</span></label>
+                            <input id="bf-kennelClub" name="kennelClub" type="text" autocomplete="organization" maxlength="150" required aria-describedby="bf-kennelClub-error">
+                            <p class="field__error" id="bf-kennelClub-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="bf-showName">Show name <span class="req" aria-hidden="true">*</span></label>
+                            <input id="bf-showName" name="showName" type="text" maxlength="150" required aria-describedby="bf-showName-error">
+                            <p class="field__error" id="bf-showName-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="bf-showDate">Show date <span class="req" aria-hidden="true">*</span></label>
+                            <input id="bf-showDate" name="showDate" type="date" required aria-describedby="bf-showDate-error">
+                            <p class="field__error" id="bf-showDate-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field">
+                            <label for="bf-location">Location <span class="req" aria-hidden="true">*</span></label>
+                            <input id="bf-location" name="location" type="text" maxlength="150" placeholder="Show grounds, city and state" required aria-describedby="bf-location-error">
+                            <p class="field__error" id="bf-location-error" aria-live="polite"></p>
+                        </div>
+                        <div class="field field--wide">
+                            <label for="bf-additionalInfo">Additional information</label>
+                            <textarea id="bf-additionalInfo" name="additionalInfo" rows="5" maxlength="2000" placeholder="Number of days, groups, specialties or FSS Open shows, and anything else Chris should know" aria-describedby="bf-additionalInfo-error"></textarea>
+                            <p class="field__error" id="bf-additionalInfo-error" aria-live="polite"></p>
+                        </div>
+                        <div class="booking-form__actions field--wide">
+                            <button type="submit" class="btn btn-primary">Send request</button>
+                            <p class="booking-form__status" data-form-status role="status" aria-live="polite"></p>
+                        </div>
+                    </form>
+
+                    <div class="booking-success" id="booking-success" tabindex="-1" hidden>
+                        <h3>Email Sent!</h3>
+                        <p>Chris has your request for <strong data-success-show></strong> and will reply to <strong data-success-email></strong>.</p>
+                        <button type="button" class="btn btn-outline" data-success-reset>Send another request</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
+            <div class="container">
+                <h2 id="testimonials-title">What the dog world says</h2>
+                <div class="quotes">
+                    <figure class="quote">
+                        <blockquote>
+                            <p>Chris has been a tremendous asset for the UKC in serving as the Show Announcer at our Premier Nationals since 2022. His thorough knowledge of each breed provides attendees with a deeper understanding of purebred dogs, significantly adding to the event experience for spectators and exhibitors alike. Chris has also provided his talents in various video productions for our event, from commercial voiceovers to co-hosting livestreams. I would strongly recommend Chris to anyone in search of a dog expert personality.</p>
+                        </blockquote>
+                        <figcaption><strong>Nicole Sedlecky</strong> Vice President, United Kennel Club</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>I met Chris years ago and we immediately connected over our shared love for Chinooks! That special connection has always made it a joy to see him at dog shows. He’s one of those people who makes you feel like an old friend, no matter how much time has passed.</p>
+                            <p>I’ve always loved hearing him announce! His warmth, enthusiasm, incredible knowledge, and endless fun facts bring so much personality to every show. He has a wonderful way of making everyone feel welcome and keeping things fun and interesting. You can truly hear his passion for dogs and the people who love them in everything he does.</p>
+                            <p>It’s always a treat to hear his familiar voice over the loudspeaker, and I’m so glad our paths crossed all those years ago. The dog show world is a better place with Chris in it!</p>
+                        </blockquote>
+                        <figcaption><strong>Anastasia Logan</strong> Breeder&nbsp;| Owner&nbsp;| Handler<br>Platform Chinooks</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>I've never met a person like Chris Nelson! His natural way of announcing dog breeds is amazing. No script, no notes, all done by his passion of knowing dog breeds is fun to watch. His command of the microphone and breeds and information on each breed is an absolute necessity I feel at Group time!</p>
+                        </blockquote>
+                        <figcaption><strong>Stan Matsumoto</strong> Retired Professional Handler and UKC Judge</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>Chris Nelson was a wonderful source of knowledge and support when I was writing my illustrated book, DOGS OF THE WORLD, which features over 600 breeds including rare breeds, landraces and village dogs. I love Chris’ passion and love of ALL dogs! I know he is well-loved in the dog show-announcing world too.</p>
+                        </blockquote>
+                        <figcaption><strong>Lili Chin</strong> Artist, illustrator and author of <cite>Doggy Language</cite> and <cite>Dogs of The World</cite></figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>Chris Nelson has a knack for making everyone feel like part of the show, whether it’s their first time ringside or their hundredth. He brings consistent breed knowledge, and a genuine love of dogs to the mic. One thing that I appreciate personally is that Chris is always eager to meet new and rare breeds, traveling to do so, and brings that excitement and information to share with exhibitors. I’d recommend Chris to any club looking for a passionate announcer!</p>
+                        </blockquote>
+                        <figcaption><strong>Ashlee Bryan</strong> Chinook Owner-Handler</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>As a dog show judge, I truly believe that dog shows should be welcoming places for everyone—not only those already involved in our sport, but also spectators who may need a little guidance, encouragement, and inspiration to become the next generation of dog fanciers.</p>
+                            <p>With that in mind, I am so happy to have met Chris! He is a remarkably talented young man: intelligent, articulate, and blessed with an outstanding voice for announcing.</p>
+                            <p>What truly sets him apart, however, is his ability to bring the sport to life. His breed presentations as the groups enter the ring are filled with fascinating information, historical insights, and fun facts that enrich the experience for both seasoned exhibitors and newcomers alike.</p>
+                            <p>I especially appreciate that his commentary is never repetitive. He brings fresh perspectives, making each presentation dynamic, engaging, and educational. I always walk away having learned something new!</p>
+                            <p>I genuinely wish more kennel clubs would recognize the value of having someone like Chris announce their shows. He does far more than announce the winners—he helps educate, engage, and inspire people, making our sport more accessible and enjoyable for everyone.</p>
+                            <p>Chris is a true asset to the dog show community, and I would love to see more clubs give him the opportunity to share his talent with their exhibitors and spectators.</p>
+                        </blockquote>
+                        <figcaption><strong>Joao Machado</strong> Westminster Kennel Club Show Judge</figcaption>
+                    </figure>
+                    <figure class="quote">
+                        <blockquote>
+                            <p>Dog shows have been part of my life for decades, and I’ve experienced them from nearly every angle—breeder, exhibitor, photographer, videographer, writer, editor, and occasionally the person wondering why we’re all standing in the rain at 8 a.m., waiting for our ring time.</p>
+                            <p>Over the years, I’ve learned that a great dog show takes more than beautiful dogs and talented handlers. It takes people who understand the sport, appreciate its traditions, and know how to keep things moving while making everyone feel part of the experience.</p>
+                            <p>That’s where Chris Nelson comes in.</p>
+                            <p>As an official dog show announcer, Chris brings his voice, professionalism, and enthusiasm to the events we love. A good announcer does more than read names and numbers. He helps set the tone, builds excitement, keeps exhibitors and spectators informed, and gives those special moments in the ring the recognition they deserve.</p>
+                            <p>Through my work as an official show photographer, ringside photographer, videographer, editor, and writer, I’ve captured countless moments that make this sport special. I appreciate the people behind the scenes who help turn a dog show into an experience worth remembering.</p>
+                            <p>I’m delighted to see Chris bring his announcing services together on this website, making it easier for clubs and show organizers to connect with him.</p>
+                            <p>After all, every great dog deserves its moment in the spotlight—and every great show deserves a voice to match.</p>
+                        </blockquote>
+                        <figcaption><strong>Kathleen Riley</strong> Official Show Photographer&nbsp;| Ringside Photographer&nbsp;| Videographer&nbsp;| Editor&nbsp;| Writer<br>Outlaw Chinooks</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about" aria-labelledby="about-title">
+            <div class="container">
+                <div class="about__intro">
+                    <h2 id="about-title">About Chris</h2>
+                    <p>Chris has spent more than 20 years at ringside, with a lifelong passion for dogs and the people who show them. Every dog tells a story, and he has had the privilege of announcing those stories at more than 175 events, including some of the country’s best-known shows.</p>
+                </div>
+
+                <article class="story">
+                    <div class="story__media" data-reveal="left">
+                        <img src="images/web/about-indy.jpg" width="675" height="1200" loading="lazy"
+                             alt="Chris in a suit beside the Indy Winter Classic sign at the Indianapolis show">
+                    </div>
+                    <div class="story__text" data-reveal="right">
+                        <h3>Commentary that teaches and entertains</h3>
+                        <p>Chris pairs a thorough knowledge of AKC breed standards with years of hands-on show experience. The result is clear, engaging commentary with an emphasis on educating his audience about the specific needs of each and every breed. His fun facts are always entertaining.</p>
+                    </div>
+                </article>
+
+                <article class="story story--flip">
+                    <div class="story__media" data-reveal="right">
+                        <img src="images/web/about-david-frei.jpg" width="675" height="1200" loading="lazy"
+                             alt="Chris with fellow dog show announcer David Frei">
+                    </div>
+                    <div class="story__text" data-reveal="left">
+                        <h3>Part of the announcing community</h3>
+                        <p>Chris counts David Frei, the longtime voice of Westminster, among his good friends in the dog show announcing world. He works alongside show chairs, superintendents, judges and handlers to keep the day running smoothly from the first Group call to Best In Show.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="connect" id="connect" aria-labelledby="connect-title">
+            <div class="connect__inner">
+                <img class="connect__logo" src="images/web/logo.jpg" width="640" height="640" loading="lazy"
+                     alt="Chris Nelson, The Dog Expert logo">
+                <div class="connect__text">
+                    <h2 id="connect-title">Connect with me</h2>
+                    <p>Follow along for show announcements, photos from the ring and breed spotlights.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/Christhedogexpert" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/the_dog_expert/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                        </a>
+                    </div>
+                    <a href="#booking" class="text-link text-link--light">Request Chris for your show</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-text">The Dog Expert - Chris Nelson</span>
+                    </a>
+                    <p>Dog show announcer and breed expert. Bringing clarity and passion to every ring.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#booking">Book Chris</a></li>
+                        <li><a href="index.html#testimonials">Testimonials</a></li>
+                        <li><a href="index.html#about">About</a></li>
+                        <!-- Seen It List hidden for now: <li><a href="seen-it-list.html">Seen It List</a></li> -->
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="videos.html">Videos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chris Nelson, The Dog Expert. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/nav.js"></script>
+    <script type="module" src="js/home.js"></script>
+</body>
+</html>
