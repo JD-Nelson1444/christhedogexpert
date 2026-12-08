@@ -602,13 +602,18 @@ textarea:focus-visible {
     line-height: 1.4;
 }
 
+/* Underlined so visitors can see the title opens the full post. */
 .blog-card h2 a {
     color: var(--color-primary);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
 }
 
 .blog-card h2 a:hover {
     color: var(--color-accent-ink);
+    text-decoration-color: currentColor;
 }
 
 .blog-excerpt {
@@ -889,6 +894,19 @@ textarea:focus-visible {
     border-radius: var(--radius-md) var(--radius-md) 0 0;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+}
+
+/* The photo opens the post as well as the title. */
+.blog-card__photo-link {
+    display: block;
+}
+
+.blog-card__photo-link .blog-card__photo {
+    transition: opacity var(--transition);
+}
+
+.blog-card__photo-link:hover .blog-card__photo {
+    opacity: 0.88;
 }
 
 .video-play {

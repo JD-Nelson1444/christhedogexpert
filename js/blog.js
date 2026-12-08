@@ -25,7 +25,16 @@ function renderCard(post) {
             loading: 'lazy',
             decoding: 'async',
         });
-        card.append(photo);
+        if (hasFullPost) {
+            // The photo opens the post too. The title is the link people tab to and
+            // screen readers announce, so this one is skipped by both.
+            const link = Object.assign(el('a', 'blog-card__photo-link'), { href: postUrl, tabIndex: -1 });
+            link.setAttribute('aria-hidden', 'true');
+            link.append(photo);
+            card.append(link);
+        } else {
+            card.append(photo);
+        }
     }
 
     const header = el('div', 'blog-header-content');
