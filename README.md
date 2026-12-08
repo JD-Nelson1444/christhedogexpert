@@ -222,6 +222,12 @@ Publish `videos/uploads/` to GitHub so the live site can play them. For longer v
 
 Deleting only removes files in `videos/uploads/`. Your own files directly in `videos/` are never touched.
 
+## Analytics
+
+Visits are counted by Cloudflare Web Analytics. See them in the Cloudflare dashboard under **Analytics & Logs → Web Analytics**. It uses no cookies, so the site needs no cookie banner.
+
+The script sits just before `</body>` on `index.html`, `blog.html`, `blog-post.html`, `videos.html` and `subscription.html`. Copy the same line into any new page. The redirect pages (`seen-it-list.html`, `dogs-seen.html`) don't need it.
+
 ## Local preview
 
 ```
