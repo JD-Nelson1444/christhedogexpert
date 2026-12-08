@@ -869,6 +869,18 @@ textarea:focus-visible {
     flex-grow: 1;
 }
 
+/* Links added with the admin tool's Link button */
+.video-card .video-description a {
+    color: var(--show-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 0.2em;
+}
+
+.video-card .video-description a:hover {
+    color: var(--navy);
+}
+
 /* Cards built from the database */
 .blog-card__photo {
     width: calc(100% + 3.5rem);

@@ -1,6 +1,7 @@
 // Reads blog posts and videos from Firestore, with display helpers both pages share.
 import { loadFirestore, withTimeout } from './firebase.js';
 import { COLLECTIONS, isFirebaseConfigured } from './firebase-config.js';
+import { stripLinks } from './links.js';
 
 // Announcing Tips and Showing & Handling are retired; the labels stay so older posts still show a badge.
 export const BLOG_CATEGORIES = {
@@ -43,14 +44,14 @@ export function formatMonth(value) {
 }
 
 export function readTime(body) {
-    const words = body.trim().split(/\s+/).filter(Boolean).length;
+    const words = stripLinks(body).trim().split(/\s+/).filter(Boolean).length;
     return `${Math.max(1, Math.round(words / 200))} min read`;
 }
 
 // The card text: the summary if there is one, otherwise the start of the post.
 export function cardText(post) {
     if (post.excerpt) return post.excerpt;
-    const flat = (post.body ?? '').replace(/\s+/g, ' ').trim();
+    const flat = stripLinks(post.body ?? '').replace(/\s+/g, ' ').trim();
     if (flat.length <= 220) return flat;
     return `${flat.slice(0, 220).replace(/\s+\S*$/, '')}…`;
 }

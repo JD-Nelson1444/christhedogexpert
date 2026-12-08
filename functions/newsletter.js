@@ -73,7 +73,9 @@ export function summarize(post) {
     const excerpt = (post.excerpt ?? '').trim();
     if (excerpt) return excerpt;
 
-    const paragraphs = (post.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    // Links in a post are written [words](address); the email shows just the words.
+    const body = (post.body ?? '').replace(/\[([^\]\n]+)\]\((?:https?:|mailto:)[^)\s]+\)/g, '$1');
+    const paragraphs = body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
     let summary = '';
     for (const paragraph of paragraphs) {
         if (summary && summary.length + paragraph.length > SUMMARY_LENGTH) break;

@@ -146,6 +146,8 @@ Collection `BlogPosts`, one document per post. Add, edit and delete posts on the
 
 A post with only a summary shows on the blog but has no link to open, because there's nothing more to read.
 
+**Links in a post or a video description:** select the words in the admin tool and click **Link** (or press Ctrl+K), then enter the address. The text stores the link as `[words](https://address)`. The site shows only the words, as a link; links to other websites open in a new tab. Only web (`https://`, `http://`) and email (`mailto:`) addresses become links, and anything else stays as plain text (`js/links.js`). Click inside a link in the admin tool to change or remove it. The blog's summary field has no links, because each card is already a link to its post.
+
 After adding photos, publish `images/blog/` to GitHub so the live site can show them.
 
 ## Blog subscriptions ("Stay Updated")

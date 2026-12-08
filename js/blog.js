@@ -1,5 +1,6 @@
 // Blog page: renders post cards from the database, with search and category filter.
 import { BLOG_CATEGORIES, cardText, formatDate, imageUrl, loadBlogPosts, readTime } from './content-data.js';
+import { stripLinks } from './links.js';
 
 const grid = document.querySelector('[data-grid]');
 const message = document.querySelector('[data-message]');
@@ -52,7 +53,7 @@ function render() {
     const chosen = category.value;
     const visible = posts.filter((post) =>
         (!chosen || post.category === chosen) &&
-        (!term || `${post.title} ${post.excerpt ?? ''} ${post.body ?? ''}`.toLowerCase().includes(term)));
+        (!term || `${post.title} ${post.excerpt ?? ''} ${stripLinks(post.body ?? '')}`.toLowerCase().includes(term)));
 
     grid.replaceChildren(...visible.map(renderCard));
 

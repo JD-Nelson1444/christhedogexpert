@@ -1,5 +1,6 @@
 // A single blog post, chosen by ?id= in the address.
 import { BLOG_CATEGORIES, formatDate, imageUrl, loadBlogPosts, readTime } from './content-data.js';
+import { linkedText } from './links.js';
 
 const article = document.querySelector('[data-post]');
 const message = document.querySelector('[data-message]');
@@ -18,7 +19,7 @@ function renderBody(body) {
         const paragraph = el('p');
         block.trim().split('\n').forEach((line, i) => {
             if (i) paragraph.append(document.createElement('br'));
-            paragraph.append(line);
+            paragraph.append(...linkedText(line));
         });
         return paragraph;
     });

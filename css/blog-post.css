@@ -71,3 +71,17 @@
     font-size: 1.1rem;
     color: var(--color-text-muted);
 }
+
+/* Links added with the admin tool's Link button */
+.post__body a {
+    color: var(--show-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+}
+
+.post__body a:hover {
+    color: var(--navy);
+    text-decoration-color: var(--navy);
+}

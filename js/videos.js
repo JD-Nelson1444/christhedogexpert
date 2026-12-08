@@ -1,5 +1,6 @@
 // Videos page: renders video cards from the database, with search.
 import { formatMonth, loadVideos, videoFileUrl } from './content-data.js';
+import { linkedText, stripLinks } from './links.js';
 
 const grid = document.querySelector('[data-grid]');
 const message = document.querySelector('[data-message]');
@@ -68,14 +69,18 @@ function renderCard(video) {
     info.append(el('span', 'video-date', formatMonth(video.date)));
 
     card.append(thumb, info, el('h3', '', video.title));
-    if (video.description) card.append(el('p', 'video-description', video.description));
+    if (video.description) {
+        const description = el('p', 'video-description');
+        description.append(...linkedText(video.description));
+        card.append(description);
+    }
     return card;
 }
 
 function render() {
     const term = search.value.trim().toLowerCase();
     const visible = videos.filter((video) =>
-        !term || `${video.title} ${video.show ?? ''} ${video.description ?? ''}`.toLowerCase().includes(term));
+        !term || `${video.title} ${video.show ?? ''} ${stripLinks(video.description ?? '')}`.toLowerCase().includes(term));
 
     grid.replaceChildren(...visible.map(renderCard));
 
