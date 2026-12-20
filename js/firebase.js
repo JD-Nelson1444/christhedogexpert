@@ -1,6 +1,6 @@
 // Loads Firebase from Google's CDN only when a page needs it, so the home page
 // stays light until someone submits the booking form.
-import { firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
+import { APP_CHECK_SITE_KEY, firebaseConfig, isFirebaseConfigured } from './firebase-config.js';
 
 const SDK = 'https://www.gstatic.com/firebasejs/13.2.0';
 
@@ -16,6 +16,25 @@ export function withTimeout(promise, ms, label) {
     return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
+// Must run before the first database request. If it can't load (a content blocker, say),
+// the page carries on, and the database decides whether to accept the request.
+async function startAppCheck(firebaseApp) {
+    if (!APP_CHECK_SITE_KEY) return;
+    // On this computer, the browser console shows a debug token to register in the Firebase console.
+    if (['localhost', '127.0.0.1'].includes(window.location.hostname)) self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    try {
+        const { initializeAppCheck, ReCaptchaEnterpriseProvider } = await import(`${SDK}/firebase-app-check.js`);
+        initializeAppCheck(firebaseApp, {
+            provider: new ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY),
+            isTokenAutoRefreshEnabled: true,
+        });
+    } catch (err) {
+        console.warn('App Check could not start:', err);
+    }
+}
+
+let firebaseApp;
+
 export function loadFirestore() {
     if (!isFirebaseConfigured) {
         return Promise.reject(new Error('Firebase is not configured. Add your project settings to js/firebase-config.js.'));
@@ -23,10 +42,13 @@ export function loadFirestore() {
     firestorePromise ??= Promise.all([
         import(`${SDK}/firebase-app.js`),
         import(`${SDK}/firebase-firestore.js`),
-    ]).then(([app, firestore]) => ({
-        db: firestore.getFirestore(app.initializeApp(firebaseConfig)),
-        fs: firestore,
-    })).catch((err) => {
+    ]).then(async ([app, firestore]) => {
+        if (!firebaseApp) {
+            firebaseApp = app.initializeApp(firebaseConfig);
+            await startAppCheck(firebaseApp);
+        }
+        return { db: firestore.getFirestore(firebaseApp), fs: firestore };
+    }).catch((err) => {
         firestorePromise = undefined; // let the next attempt retry the download
         throw err;
     });

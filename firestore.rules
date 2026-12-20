@@ -30,7 +30,7 @@ service cloud.firestore {
 
     // Outgoing email, sent by the sendBookingEmail Cloud Function (functions/index.js).
     // The site may only queue mail to Chris's business inbox, paired with a booking request
-    // written in the same batch, and may read that one document back to see delivery status.
+    // written in the same batch.
     match /mail/{id} {
       allow create: if request.resource.data.keys().hasOnly(['to', 'replyTo', 'message', 'inquiryId'])
                     && request.resource.data.to == 'thedogexpert12@gmail.com'
@@ -42,8 +42,16 @@ service cloud.firestore {
                     && isText(request.resource.data.message.subject, 1, 400)
                     && isText(request.resource.data.message.text, 1, 5000)
                     && isText(request.resource.data.message.html, 1, 20000);
+      // TEMPORARY: the old booking form still reads this. Switch to "if false" once the new one is live.
       allow get: if true;
       allow list, update, delete: if false;
+    }
+
+    // Whether each email was sent: holds only SUCCESS or ERROR, written by the Cloud Function.
+    // The booking form reads the one record for the request it just sent.
+    match /mailStatus/{id} {
+      allow get: if true;
+      allow list, write: if false;
     }
 
     // Seen It List: public to read, edited only in the Firebase console or the seed script.

@@ -79,10 +79,16 @@ To change the App Password later, run step 5 again, then redeploy with `firebase
 
 1. The form checks every required field in the browser (and `firestore.rules` checks again on the server).
 2. The request is saved to `bookingInquiries`, and an email is queued in `mail`, in one write.
-3. The `sendBookingEmail` function (`functions/index.js`) sends the email to thedogexpert12@gmail.com through Gmail, with Reply-To set to the requester's email, and marks it delivered.
-4. The page waits for that delivery mark, then shows **Email Sent!**
+3. The `sendBookingEmail` function (`functions/index.js`) sends the email to thedogexpert12@gmail.com through Gmail, with Reply-To set to the requester's email, and writes the outcome (only `SUCCESS` or `ERROR`) to `mailStatus`.
+4. The page waits for that outcome, then shows **Email Sent!** The website can't read `mail` or `bookingInquiries`, which hold the visitor's details.
 
 If the email fails, the visitor sees a message telling them to email Chris directly. Every request is still kept in `bookingInquiries`.
+
+### App Check
+
+App Check makes the database accept requests only from this website, which blocks scripts that send fake booking requests. It uses a reCAPTCHA Enterprise site key, set as `APP_CHECK_SITE_KEY` in `js/firebase-config.js` (blank means off). Enforcement is switched on separately, under Firebase console > App Check > APIs > Cloud Firestore. Only enforce once the metrics there show verified requests, or the blog, videos and booking form will stop loading. The admin tool and Cloud Functions aren't affected.
+
+With enforcement on, a local preview needs a debug token: copy it from the browser console and add it under App Check > Apps > Manage debug tokens. Keep debug tokens private.
 
 ## Seen It List
 

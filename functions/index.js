@@ -4,9 +4,10 @@
 //
 //   mail/{id}: { to, replyTo, message: { subject, text, html }, inquiryId }
 //
-// When a document is created, this sends it through Gmail and records the
-// result in `delivery.state` (SUCCESS or ERROR). The website waits for that
-// field before showing "Email Sent!".
+// When a document is created, this sends it through Gmail and records the result
+// in `delivery`. The outcome alone (SUCCESS or ERROR) is copied to mailStatus/{id},
+// which the website watches before showing "Email Sent!". The website can't read
+// the mail document itself, because it holds the visitor's details.
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { onDocumentCreated } from 'firebase-functions/v2/firestore';
@@ -19,6 +20,15 @@ initializeApp();
 
 // Stay Updated hidden for now: uncomment to deploy the blog subscription functions.
 // export { sendNewsletter, startSubscription } from './subscriptions.js';
+
+// Records the result on the mail document and its public outcome together.
+function recordResult(ref, state, details) {
+    const db = getFirestore();
+    const batch = db.batch();
+    batch.update(ref, { 'delivery.state': state, 'delivery.endTime': FieldValue.serverTimestamp(), ...details });
+    batch.set(db.collection('mailStatus').doc(ref.id), { state });
+    return batch.commit();
+}
 
 export const sendBookingEmail = onDocumentCreated(
     {
@@ -46,19 +56,11 @@ export const sendBookingEmail = onDocumentCreated(
             const transport = nodemailer.createTransport(gmailTransportOptions(GMAIL_APP_PASSWORD.value()));
             const info = await transport.sendMail(buildMessage(mail));
 
-            await ref.update({
-                'delivery.state': 'SUCCESS',
-                'delivery.endTime': FieldValue.serverTimestamp(),
-                'delivery.messageId': info.messageId ?? null,
-            });
+            await recordResult(ref, 'SUCCESS', { 'delivery.messageId': info.messageId ?? null });
             logger.info('Booking email sent', { id: ref.id, inquiryId: mail.inquiryId });
         } catch (err) {
             logger.error('Booking email failed', { id: ref.id, inquiryId: mail.inquiryId, error: err.message });
-            await ref.update({
-                'delivery.state': 'ERROR',
-                'delivery.endTime': FieldValue.serverTimestamp(),
-                'delivery.error': String(err.message).slice(0, 500),
-            });
+            await recordResult(ref, 'ERROR', { 'delivery.error': String(err.message).slice(0, 500) });
         }
     },
 );

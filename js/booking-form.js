@@ -75,12 +75,12 @@ function buildEmail(data) {
     };
 }
 
-// Resolves when the sendBookingEmail function marks the email delivered; rejects on error or timeout.
-function waitForDelivery(fs, mailRef) {
+// Resolves when the sendBookingEmail function reports the email sent; rejects on error or timeout.
+function waitForDelivery(fs, statusRef) {
     return new Promise((resolve, reject) => {
         const timer = setTimeout(() => finish(reject, new Error('delivery-timeout')), DELIVERY_TIMEOUT_MS);
-        const unsubscribe = fs.onSnapshot(mailRef, (snap) => {
-            const state = snap.data()?.delivery?.state;
+        const unsubscribe = fs.onSnapshot(statusRef, (snap) => {
+            const state = snap.data()?.state;
             if (state === 'SUCCESS') finish(resolve);
             else if (state === 'ERROR') finish(reject, new Error('delivery-error'));
         }, (err) => finish(reject, err));
@@ -110,7 +110,7 @@ async function saveAndEmail(data) {
         throw err;
     }
 
-    await waitForDelivery(fs, mailRef);
+    await waitForDelivery(fs, fs.doc(db, COLLECTIONS.mailStatus, inquiryRef.id));
 }
 
 export function initBookingForm(form) {
