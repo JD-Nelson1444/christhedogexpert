@@ -42,9 +42,7 @@ service cloud.firestore {
                     && isText(request.resource.data.message.subject, 1, 400)
                     && isText(request.resource.data.message.text, 1, 5000)
                     && isText(request.resource.data.message.html, 1, 20000);
-      // TEMPORARY: the old booking form still reads this. Switch to "if false" once the new one is live.
-      allow get: if true;
-      allow list, update, delete: if false;
+      allow read, update, delete: if false;
     }
 
     // Whether each email was sent: holds only SUCCESS or ERROR, written by the Cloud Function.
